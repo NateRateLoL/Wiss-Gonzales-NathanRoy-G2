@@ -98,19 +98,13 @@ def dashboard(request):
 # STUDENT DASHBOARD
 @login_required
 def student_dashboard(request):
+    profile = getattr(request.user, 'profile', None)
 
-    if request.user.profile.role != 'STUDENT':
-        messages.error(
-            request,
-            'You cannot access the Student dashboard.'
-        )
+    if profile is None or profile.role != 'STUDENT':
+        messages.error(request, 'You cannot access the Student dashboard.')
         return redirect('dashboard')
 
-    return render(
-        request,
-        'accounts/dashboard.html',
-        {'role': 'Student'}
-    )
+    return redirect('router_dashboard')
 
 
 # TEACHER DASHBOARD
@@ -122,7 +116,7 @@ def teacher_dashboard(request):
             request,
             'You cannot access the Teacher dashboard.'
         )
-        return redirect('dashboard')
+        return redirect('router_dashboard')
 
     return render(
         request,

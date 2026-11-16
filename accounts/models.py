@@ -21,5 +21,15 @@ class Profile(models.Model):
         default='STUDENT'
     )
 
+
+    selected_router = models.ForeignKey(
+        'routers.Router',
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='selected_profiles'
+    )
+
+
     def __str__(self):
         return f"{self.user.username} - {self.role}"

@@ -3,16 +3,109 @@
 
 {% block content %}
 
-<div class="welcome-section">
+<div class="router-container">
 
-    <h1>Welcome to Wiss!</h1>
+    <h1>Choose Your Router</h1>
 
-    <p>
-        You are logged in as a
-        <strong>{{ role }}</strong>.
+    <p class="router-subtitle">
+        Select an available campus Wi-Fi connection.
     </p>
 
-    <h2>Wi-Fi Router Selection</h2>
+    {% if profile.selected_router %}
+        <div class="current-router">
+            Currently selected:
+            <strong>{{ profile.selected_router.name }}</strong>
+        </div>
+    {% else %}
+        <div class="current-router">
+            You have not selected a router yet.
+        </div>
+    {% endif %}
+    <div class="router-grid">
+
+        {% for router in routers %}
+
+            <div class="router-card">
+
+                <h2>{{ router.name }}</h2>
+
+                <p>{{ router.location }}</p>
+
+                <div class="router-status
+                    {% if router.status == 'Active' %}
+                        status-active
+                    {% elif router.status == 'Full' %}
+                        status-full
+                    {% else %}
+                        status-unavailable
+                    {% endif %}">
+                    {{ router.status }}
+                </div>
+
+                <h3>
+                    {{ router.connected_users }}
+                    /
+                    {{ router.max_capacity }}
+                </h3>
+
+                <p>Connected Users</p>
+
+                <div class="capacity-bar">
+
+                    {% if router.max_capacity > 0 %}
+                        {% widthratio router.connected_users router.max_capacity 100 as capacity_percent %}
+
+                        <div class="capacity-fill"
+                            style="--capacity: {{ capacity_percent }}%;">
+                        </div>
+
+                    {% else %}
+                        <div class="capacity-fill" style="width: 0%;"></div>
+                    {% endif %}
+
+                </div>
+
+                {% if profile.selected_router_id == router.id %}
+
+                    <button class="router-button selected-button"
+                        disabled>
+                        Currently Selected
+                    </button>
+
+                {% elif router.status == 'Active' %}
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <input
+                            type="hidden"
+                            name="router_id"
+                            value="{{ router.id }}"
+                        >
+
+                        <button type="submit" class="router-button">
+                            Select Router
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <button class="router-button disabled-button"
+                        disabled>
+                        Not Available
+                    </button>
+
+                {% endif %}
+
+            </div>
+
+        {% empty %}
+
+            <p>No routers have been registered yet.</p>
+
+        {% endfor %}
+
+    </div>
 
 </div>
 

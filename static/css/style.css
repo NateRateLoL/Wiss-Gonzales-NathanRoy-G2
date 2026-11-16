@@ -229,3 +229,134 @@ nav form {
 .btn-secondary:active {
     transform: scale(0.98);
 }
+
+
+/* ROUTER SELECTION PAGE */
+
+.router-container {
+    width: 100%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.router-container h1 {
+    color: #17324d;
+    margin-bottom: 8px;
+}
+
+.router-subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.current-router {
+    background: #e8f4fc;
+    border: 1px solid #b9def5;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 25px;
+    color: #218dcc;
+}
+
+.router-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.router-card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    border: 1px solid #dceaf5;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.router-card h2 {
+    color: #17324d;
+    margin-bottom: 5px;
+}
+
+.router-card p {
+    color: #64748b;
+}
+
+.router-card h3 {
+    color: #218dcc;
+    font-size: 25px;
+    margin-top: 20px;
+    margin-bottom: 3px;
+}
+
+.router-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.status-active {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-full {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+.status-unavailable {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.capacity-bar {
+    width: 100%;
+    height: 9px;
+    background: #e2e8f0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 12px 0 20px;
+}
+
+.capacity-fill {
+    width: var(--capacity, 0%);
+    height: 100%;
+    background: #38a9e8;
+    border-radius: 20px;
+    transition: width 0.3s ease;
+}
+
+.router-button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 9px;
+    background: #38a9e8;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.router-button:hover:not(:disabled) {
+    background: #218dcc;
+    transform: translateY(-2px);
+}
+
+.router-button:disabled {
+    cursor: not-allowed;
+}
+
+.selected-button {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.disabled-button {
+    background: #e2e8f0;
+    color: #64748b;
+}
