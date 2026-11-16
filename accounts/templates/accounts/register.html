@@ -1,0 +1,42 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+
+<div class="auth-card">
+
+    <div class="wifi-icon">📶</div>
+
+    <h1>Create Your Account</h1>
+    <p class="subtitle">
+        Join Wiss and access your campus Wi-Fi.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+                {% for error in field.errors %}
+                    <small class="error">{{ error }}</small>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="primary-btn">
+            Create Account
+        </button>
+    </form>
+
+    <p class="switch-link">
+        Already have an account?
+        <a href="{% url 'login' %}">Login here</a>
+    </p>
+
+</div>
+
+{% endblock %}

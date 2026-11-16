@@ -1,0 +1,184 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #F0F9FF;
+    color: #0F172A;
+}
+
+.navbar {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #0284C7;
+    text-decoration: none;
+}
+
+.logo span {
+    background: #38BDF8;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 10px;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #475569;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #0284C7;
+}
+
+nav form {
+    display: inline;
+}
+
+.logout-btn {
+    border: none;
+    background: #FEE2E2;
+    color: #DC2626;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+.auth-card {
+    background: white;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+}
+
+.auth-card h1 {
+    text-align: center;
+    color: #0369A1;
+    margin-bottom: 10px;
+}
+
+.wifi-icon {
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #64748B;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #CBD5E1;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #38BDF8;
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 13px;
+    background: #38BDF8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary-btn:hover {
+    background: #0284C7;
+}
+
+.switch-link {
+    text-align: center;
+    margin-top: 20px;
+    color: #64748B;
+}
+
+.switch-link a {
+    color: #0284C7;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.error {
+    display: block;
+    color: #DC2626;
+    margin-top: 5px;
+}
+
+.message {
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 12px;
+    background: #DCFCE7;
+    color: #166534;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.welcome-section {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+}
+
+.welcome-section h1 {
+    color: #0284C7;
+    margin-bottom: 12px;
+}
+
+.welcome-section h2 {
+    margin-top: 35px;
+    margin-bottom: 10px;
+}

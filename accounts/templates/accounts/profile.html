@@ -1,0 +1,27 @@
+
+{% extends 'accounts/base.html' %}
+
+{% block content %}
+
+<div class="auth-card">
+
+    <h1>My Profile</h1>
+
+    <div class="form-group">
+        <label>Username</label>
+        <input type="text" value="{{ request.user.username }}" readonly>
+    </div>
+
+    <div class="form-group">
+        <label>Email</label>
+        <input type="email" value="{{ request.user.email }}" readonly>
+    </div>
+
+    <div class="form-group">
+        <label>Role</label>
+        <input type="text" value="{{ request.user.profile.get_role_display }}" readonly>
+    </div>
+
+</div>
+
+{% endblock %}
