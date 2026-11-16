@@ -4,6 +4,8 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.contrib.auth import update_session_auth_hash
+from .forms import RegisterForm, UserUpdateForm
 
 from .forms import RegisterForm
 
@@ -133,9 +135,54 @@ def teacher_dashboard(request):
 @login_required
 def profile(request):
 
+    user = request.user
+
+    if request.method == 'POST':
+
+        user_form = UserUpdateForm(
+            request.POST,
+            instance=user
+        )
+
+        password_form = PasswordChangeForm(
+            user,
+            request.POST
+        ) if request.POST.get('change_password') else None
+
+        if password_form:
+            if password_form.is_valid():
+                password_form.save()
+                update_session_auth_hash(request, user)
+
+                messages.success(
+                    request,
+                    'Your password has been changed successfully!'
+                )
+
+                return redirect('profile')
+
+        elif user_form.is_valid():
+            user_form.save()
+
+            messages.success(
+                request,
+                'Your profile has been updated successfully!'
+            )
+
+            return redirect('profile')
+
+    else:
+        user_form = UserUpdateForm(instance=user)
+        password_form = None
+
     return render(
         request,
-        'accounts/profile.html'
+        'accounts/profile.html',
+        {
+            'user_form': user_form,
+            'password_form': password_form,
+            'profile': getattr(user, 'profile', None)
+        }
     )
 
 

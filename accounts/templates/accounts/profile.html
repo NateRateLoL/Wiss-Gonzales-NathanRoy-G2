@@ -1,4 +1,3 @@
-
 {% extends 'accounts/base.html' %}
 
 {% block content %}
@@ -7,20 +6,90 @@
 
     <h1>My Profile</h1>
 
-    <div class="form-group">
-        <label>Username</label>
-        <input type="text" value="{{ request.user.username }}" readonly>
-    </div>
+    <form method="POST">
 
-    <div class="form-group">
-        <label>Email</label>
-        <input type="email" value="{{ request.user.email }}" readonly>
-    </div>
+        {% csrf_token %}
 
-    <div class="form-group">
-        <label>Role</label>
-        <input type="text" value="{{ request.user.profile.get_role_display }}" readonly>
-    </div>
+        <div class="form-group">
+            <label>Username</label>
+            {{ user_form.username }}
+            {{ user_form.username.errors }}
+        </div>
+
+        <div class="form-group">
+            <label>First Name</label>
+            {{ user_form.first_name }}
+            {{ user_form.first_name.errors }}
+        </div>
+
+        <div class="form-group">
+            <label>Last Name</label>
+            {{ user_form.last_name }}
+            {{ user_form.last_name.errors }}
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            {{ user_form.email }}
+            {{ user_form.email.errors }}
+        </div>
+
+        <div class="form-group">
+            <label>Role</label>
+            <input
+                type="text"
+                value="{{ profile.get_role_display }}"
+                readonly
+                class="readonly-field"
+            >
+        </div>
+
+        <button type="submit" class="btn-primary">
+            Save Profile
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h2>Change Password</h2>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <input type="hidden" name="change_password" value="1">
+
+        {% if password_form %}
+            {% for field in password_form %}
+                <div class="form-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {{ field.errors }}
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="form-group">
+                <label>Old Password</label>
+                <input type="password" name="old_password" required>
+            </div>
+
+            <div class="form-group">
+                <label>New Password</label>
+                <input type="password" name="new_password1" required>
+            </div>
+
+            <div class="form-group">
+                <label>Confirm New Password</label>
+                <input type="password" name="new_password2" required>
+            </div>
+        {% endif %}
+
+        <button type="submit" class="btn-primary">
+            Change Password
+        </button>
+
+    </form>
 
 </div>
 

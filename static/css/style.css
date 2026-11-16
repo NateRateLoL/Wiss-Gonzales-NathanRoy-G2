@@ -182,3 +182,50 @@ nav form {
     margin-top: 35px;
     margin-bottom: 10px;
 }
+
+.readonly-field {
+    background-color: #eef6fc !important;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    width: 100%;
+    padding: 13px 20px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background-color: #38a9e8;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #218dcc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(56, 169, 232, 0.25);
+}
+
+.btn-secondary {
+    background-color: #e8f4fc;
+    color: #218dcc;
+    border: 1px solid #b9def5;
+}
+
+.btn-secondary:hover {
+    background-color: #d5ebfa;
+    transform: translateY(-2px);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+    transform: scale(0.98);
+}
