@@ -15,6 +15,15 @@
         <div class="current-router">
             Currently selected:
             <strong>{{ profile.selected_router.name }}</strong>
+
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="disconnect">
+
+                <button type="submit" class="router-button">
+                    Disconnect
+                </button>
+            </form>
         </div>
     {% else %}
         <div class="current-router">
