@@ -23,4 +23,6 @@ urlpatterns = [
     path('routers/', include('routers.urls')),
 ]
 
+handler404 = 'accounts.views.custom_404'
+handler500 = 'accounts.views.custom_500'
 
