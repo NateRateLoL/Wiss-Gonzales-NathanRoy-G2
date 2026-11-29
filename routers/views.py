@@ -4,6 +4,7 @@ from django.contrib import messages
 from django.db import transaction
 from .models import Router
 
+
 @login_required
 def router_dashboard(request):
     profile = getattr(request.user, 'profile', None)
@@ -13,6 +14,37 @@ def router_dashboard(request):
         return redirect('login')
 
     if request.method == 'POST':
+
+        # Disconnect from the currently selected router
+        if request.POST.get('action') == 'disconnect':
+
+            with transaction.atomic():
+                if profile.selected_router_id:
+                    router = Router.objects.select_for_update().get(
+                        pk=profile.selected_router_id
+                    )
+
+                    router.connected_users = max(
+                        0, router.connected_users - 1
+                    )
+                    router.save(update_fields=['connected_users'])
+
+                    profile.selected_router = None
+                    profile.save(update_fields=['selected_router'])
+
+                    messages.success(
+                        request,
+                        f'You have disconnected from {router.name}.'
+                    )
+                else:
+                    messages.info(
+                        request,
+                        'You are not connected to any router.'
+                    )
+
+            return redirect('router_dashboard')
+
+        # Select a router
         router_id = request.POST.get('router_id')
 
         with transaction.atomic():
