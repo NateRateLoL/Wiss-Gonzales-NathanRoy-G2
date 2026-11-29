@@ -86,6 +86,8 @@
                     <form method="POST">
                         {% csrf_token %}
 
+                        <input type="hidden" name="action" value="select">
+
                         <input
                             type="hidden"
                             name="router_id"
